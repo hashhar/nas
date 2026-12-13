@@ -118,6 +118,8 @@ Each service runs as a dedicated Synology user with a specific UID/GID (defined 
 
 See [User & Group in README](README.md#user--group) for the full permission tables.
 
+In commands and scripts, use user and group names (`arr`, `service_rw`, `plex`). Use numeric IDs only when a name can't be resolved.
+
 ### Dependabot
 
 `.github/dependabot.yml` tracks image version updates weekly via two ecosystems:
@@ -134,6 +136,8 @@ See [User & Group in README](README.md#user--group) for the full permission tabl
 ### Keeping documentation in sync
 
 `README.md` is the setup manual for this repo — it contains the step-by-step instructions a human needs to get everything running from scratch. Keep it accurate.
+
+Keep doc edits minimal: change a line only when it became wrong, and link to the other file instead of copying its content.
 
 | Change | What to update |
 |--------|---------------|
