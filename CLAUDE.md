@@ -89,6 +89,17 @@ When in doubt, prefer the runtime envsubst approach and drop the Dockerfile. If 
 | `monitoring` | prometheus, grafana, alertmanager, smartctl-exporter (8 SATA devices), node-exporter |
 | `infra` | caddy (reverse proxy + TLS via Cloudflare DNS challenge), restic-rest-server (backups) |
 
+### Shell on the NAS
+
+`ssh radon` logs in as a user with passwordless sudo. DSM differs from a normal Linux:
+
+- `/tmp` is mounted `noexec`. Run a script there with `sh <script>`.
+- `docker` isn't on the PATH of an ssh command. Use `/usr/local/bin/docker`.
+- `unshare`, `mountpoint`, `getfattr`, `strings`, `pgrep` and `sops` don't exist.
+- `pkill -f <pattern>` also matches the shell that ssh started and ends the session. Write the pattern as `[p]attern`.
+- `btrfs fi du` descends into `#snapshot`, so its numbers are wrong for a share with snapshots. Use `du -x`.
+- Synology ACLs hold the real permissions and mode `000` is normal. restic can't store them. After a restore, run `synoacltool -enforce-inherit <path>` on each path.
+
 ### Storage layout
 
 All containers mount under two roots to avoid cross-filesystem copies:
